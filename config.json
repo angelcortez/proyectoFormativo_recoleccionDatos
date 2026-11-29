@@ -1,0 +1,27 @@
+{
+  "estacion": {
+    "id": "MER",
+    "nombre": "Merced",
+    "latitud": 19.4246,
+    "longitud": -99.1195
+  },
+  "periodo": {
+    "fecha_inicio": "2023-01-01",
+    "fecha_fin": "2025-12-31",
+    "anios": [2023, 2024, 2025]
+  },
+  "contaminantes": ["PM2.5", "O3"],
+  "variables_meteo": [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "precipitation",
+    "wind_speed_10m"
+  ],
+  "rutas": {
+    "raw": "output/raw",
+    "processed": "output/processed",
+    "reportes": "output/reportes",
+    "graficas": "output/graficas",
+    "logs": "output/logs"
+  }
+}
