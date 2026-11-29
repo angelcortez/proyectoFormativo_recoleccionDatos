@@ -1,35 +1,32 @@
-================================================================================
-PROYECTO FORMATIVO: SISTEMA AUTOMATIZADO DE RECOLECCIÓN E INTEGRACIÓN DE DATOS
-DE CALIDAD DEL AIRE (SIMAT CDMX) Y METEOROLOGÍA (OPEN-METEO)
-================================================================================
+Proyecto formativo: Sistema automatizado de recolección e integración de datos de 
+calidad del aire y meteorología
 
-1. REQUISITOS PREVIOS
-   - Python 3.10 o superior
-   - Conexión a internet activa para consultar SIMAT y Open-Meteo
+Requisitos:
+- Python 3.10 o superior
+- Conexión a internet para descargar los registros del SIMAT y consultar Open-Meteo
 
-2. INSTALACIÓN DEL ENTORNO
-   Desde la carpeta raíz del proyecto (pipeline_aire_cdmx):
-
+Instalación:
+1. Abrir la terminal en la carpeta raíz del proyecto (pipeline_aire_cdmx)
+2. Crear y activar el entorno virtual:
    python -m venv venv
-   # En Windows:
-   venv\Scripts\activate
-   # En Linux/Mac:
-   source venv/bin/activate
-
+   venv\Scripts\activate      (en Windows)
+   source venv/bin/activate   (en Linux/Mac)
+3. Instalar dependencias:
    pip install -r requirements.txt
 
-3. CONFIGURACIÓN
-   Edite el archivo config.json para modificar la estación (id, nombre, latitud,
-   longitud), el periodo de consulta o los contaminantes sin alterar el código.
+Configuración:
+Si se desea cambiar la estación (clave, nombre, latitud, longitud), los años o 
+los contaminantes, basta con editar el archivo config.json sin modificar el código 
+en Python.
 
-4. EJECUCIÓN DEL PIPELINE COMPLETO
-   python main.py
+Ejecución:
+python main.py
 
-5. SALIDAS GENERADAS AUTOMÁTICAMENTE (carpeta output/)
-   - output/logs/ejecucion.log              -> Bitácora detallada de ejecución
-   - output/raw/simat_crudo.csv             -> Registros crudos extraídos de SIMAT
-   - output/raw/meteo_crudo.csv             -> Registros crudos de Open-Meteo
-   - output/processed/dataset_final_integrado.csv -> Dataset final homologado (UTC)
-   - output/reportes/resumen_validacion.txt -> Reporte automático de calidad
-   - output/graficas/01_evolucion_temporal.png
-   - output/graficas/02_dispersion_clima.png
+Archivos que genera el programa (dentro de output/):
+- output/logs/ejecucion.log
+- output/raw/simat_crudo.csv
+- output/raw/meteo_crudo.csv
+- output/processed/dataset_final_integrado.csv
+- output/reportes/resumen_validacion.txt
+- output/graficas/01_evolucion_temporal.png
+- output/graficas/02_dispersion_clima.png

@@ -9,51 +9,45 @@ from src.validator import validar_dataset
 from src.visualizer import generar_graficas
 
 
-def preparar_directorios(rutas: dict) -> None:
+def crear_carpetas(rutas):
     for ruta in rutas.values():
         Path(ruta).mkdir(parents=True, exist_ok=True)
 
 
-def configurar_logger(ruta_logs: str) -> logging.Logger:
-    log_file = Path(ruta_logs) / "ejecucion.log"
+def iniciar_log(carpeta_logs):
+    archivo_log = Path(carpeta_logs) / "ejecucion.log"
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
+        format="%(asctime)s - %(levelname)s - %(message)s",
         handlers=[
-            logging.FileHandler(log_file, mode="w", encoding="utf-8"),
+            logging.FileHandler(archivo_log, mode="w", encoding="utf-8"),
             logging.StreamHandler()
         ]
     )
-    return logging.getLogger("PipelinePrincipal")
+    return logging.getLogger("pipeline")
 
 
 def main():
     with open("config.json", "r", encoding="utf-8") as f:
         config = json.load(f)
 
-    preparar_directorios(config["rutas"])
-    logger = configurar_logger(config["rutas"]["logs"])
+    crear_carpetas(config["rutas"])
+    log = iniciar_log(config["rutas"]["logs"])
 
-    logger.info("=== INICIANDO PIPELINE AUTOMATIZADO DE CALIDAD DEL AIRE Y METEOROLOGÍA ===")
-    logger.info(f"Estación configurada: {config['estacion']['nombre']} ({config['estacion']['id']})")
+    estacion = config["estacion"]
+    log.info(f"Iniciando pipeline para la estación {estacion['nombre']} ({estacion['id']})...")
 
     try:
-        # Etapa 1 y 2: Adquisición automatizada (Rol 1)
-        ruta_simat = extraer_simat(config, logger)
-        ruta_meteo = extraer_open_meteo(config, logger)
+        csv_simat = extraer_simat(config, log)
+        csv_meteo = extraer_open_meteo(config, log)
 
-        # Etapa 3, 4 y 5: Procesamiento, homologación UTC e integración (Rol 2)
-        ruta_dataset_final = procesar_e_integrar(ruta_simat, ruta_meteo, config, logger)
+        csv_final = procesar_e_integrar(csv_simat, csv_meteo, config, log)
+        validar_dataset(csv_final, config, log)
+        generar_graficas(csv_final, config, log)
 
-        # Etapa 6: Validación automática (Rol 2)
-        validar_dataset(ruta_dataset_final, config, logger)
-
-        # Etapa 7: Visualización de resultados (Rol 3)
-        generar_graficas(ruta_dataset_final, config, logger)
-
-        logger.info("=== PIPELINE FINALIZADO EXITOSAMENTE ===")
+        log.info("Listo, el pipeline terminó sin errores.")
     except Exception as e:
-        logger.exception(f"Error crítico durante la ejecución del pipeline: {e}")
+        log.exception(f"Se detuvo la ejecución por un error: {e}")
         raise
 
 
