@@ -2,15 +2,24 @@
   "estacion": {
     "id": "MER",
     "nombre": "Merced",
-    "latitud": 19.4246,
-    "longitud": -99.1195
+    "latitud": 19.42461,
+    "longitud": -99.119594
+  },
+  "estaciones_seleccionadas": ["MER", "CCA"],
+  "coordenadas_estaciones": {
+    "MER": {"latitud": 19.42461, "longitud": -99.119594 },
+    "CCA": {"latitud": 19.32615, "longitud": -99.17616 }
   },
   "periodo": {
     "fecha_inicio": "2023-01-01",
     "fecha_fin": "2025-12-31",
     "anios": [2023, 2024, 2025]
   },
-  "contaminantes": ["PM2.5", "O3"],
+  "contaminantes": ["pm25", "o3"],
+  "zonas_horarias": {
+    "simat_origen": "America/Mexico_City",
+    "salida": "UTC"
+  },
   "variables_meteo": [
     "temperature_2m",
     "relative_humidity_2m",
