@@ -1,12 +1,12 @@
-Proyecto formativo: Sistema automatizado de recolección e integración de datos de 
+Proyecto formativo: Sistema automatizado de recolección e integración de datos de
 calidad del aire y meteorología
 
 Requisitos:
 - Python 3.10 o superior
-- Conexión a internet para descargar los registros del SIMAT y consultar Open-Meteo
+- Conexión a internet para descargar registros del SIMAT y consultar Open-Meteo
 
 Instalación:
-1. Abrir la terminal en la carpeta raíz del proyecto (pipeline_aire_cdmx)
+1. Abrir la terminal en la carpeta raíz del proyecto.
 2. Crear y activar el entorno virtual:
    python -m venv venv
    venv\Scripts\activate      (en Windows)
@@ -15,18 +15,22 @@ Instalación:
    pip install -r requirements.txt
 
 Configuración:
-Si se desea cambiar la estación (clave, nombre, latitud, longitud), los años o 
-los contaminantes, basta con editar el archivo config.json sin modificar el código 
-en Python.
+Edite config.json para ajustar:
+- estaciones_candidatas (id, nombre, latitud, longitud)
+- criterios_seleccion (min_estaciones, min_contaminantes, umbral_cobertura_pct)
+- periodo (fecha_inicio, fecha_fin, anios)
+- contaminantes y variables_meteo
+- unidades y zonas_horarias (salida en UTC)
 
-Ejecución:
+Ejecución desde cero (reproducible sin descargas manuales):
 python main.py
 
-Archivos que genera el programa (dentro de output/):
+Archivos generados automáticamente en output/:
 - output/logs/ejecucion.log
 - output/raw/simat_crudo.csv
 - output/raw/meteo_crudo.csv
 - output/processed/dataset_final_integrado.csv
+- output/reportes/evaluacion_estaciones.csv
 - output/reportes/resumen_validacion.txt
-- output/graficas/01_evolucion_temporal.png
-- output/graficas/02_dispersion_clima.png
+- output/graficas/01_evolucion_temporal_<ESTACION>.png
+- output/graficas/02_dispersion_clima_<ESTACION>.png

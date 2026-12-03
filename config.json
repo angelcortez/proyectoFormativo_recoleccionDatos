@@ -1,9 +1,28 @@
 {
-  "estacion": {
-    "id": "MER",
-    "nombre": "Merced",
-    "latitud": 19.4246,
-    "longitud": -99.1195
+  "estaciones_candidatas": [
+    {
+      "id": "CCA",
+      "nombre": "Centro de Ciencias de la Atmósfera",
+      "latitud": 19.32615,
+      "longitud": -99.17616
+    },
+    {
+      "id": "MER",
+      "nombre": "Merced",
+      "latitud": 19.42461,
+      "longitud": -99.119594
+    },
+    {
+      "id": "PED",
+      "nombre": "Pedregal",
+      "latitud": 19.355146,
+      "longitud": -99.204136
+    }
+  ],
+  "criterios_seleccion": {
+    "min_estaciones": 2,
+    "min_contaminantes": 2,
+    "umbral_cobertura_pct": 75.0
   },
   "periodo": {
     "fecha_inicio": "2023-01-01",
@@ -11,6 +30,14 @@
     "anios": [2023, 2024, 2025]
   },
   "contaminantes": ["PM25", "O3"],
+  "unidades": {
+    "pm25": "µg/m³",
+    "o3": "ppb",
+    "temperatura": "°C",
+    "humedad": "%",
+    "precipitacion": "mm",
+    "velocidad_viento": "km/h"
+  },
   "variables_meteo": [
     "temperature_2m",
     "relative_humidity_2m",
@@ -27,6 +54,6 @@
   "zonas_horarias": {
     "simat_origen": "America/Mexico_City",
     "meteo_origen": "UTC",
-    "salida": "America/Mexico_City"
+    "salida": "UTC"
   }
 }
